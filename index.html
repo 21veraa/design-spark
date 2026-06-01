@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Spark</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-nav">
+        <a class="brand" href="#" aria-label="Design Spark">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" role="img">
+              <defs>
+                <linearGradient id="sparkGradient" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#2B16FF" />
+                  <stop offset="0.48" stop-color="#D83BFF" />
+                  <stop offset="1" stop-color="#FFB35C" />
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="18" fill="url(#sparkGradient)" />
+              <path d="M18 14h15c12 0 21 8 21 18s-9 18-21 18H18V14Zm13 11v14h3c5 0 9-3 9-7s-4-7-9-7h-3Z" fill="white" opacity="0.96" />
+              <path d="M47 12l2.9 7.1L57 22l-7.1 2.9L47 32l-2.9-7.1L37 22l7.1-2.9L47 12Z" fill="#111014" />
+            </svg>
+          </span>
+          <span>Design Spark</span>
+        </a>
+
+        <div class="nav-search">
+          <label for="globalSearch" class="sr-only">Search collections</label>
+          <input id="globalSearch" type="search" placeholder="Search collections..." />
+        </div>
+
+        <button class="nav-action" id="openUploadButton" type="button">Add</button>
+      </header>
+
+      <main>
+        <section class="hero-section" id="capture">
+          <div class="hero-copy">
+            <p class="eyebrow">Collection archive</p>
+            <h1>Collect<br />sparking moments for design.</h1>
+          </div>
+
+          <aside class="hero-preview-card">
+            <div class="home-preview" id="homePreview"></div>
+            <button class="primary-button" id="heroUploadButton" type="button">Upload collection</button>
+          </aside>
+        </section>
+
+        <section class="collections-workspace" id="collections">
+          <div class="workspace-heading">
+            <h2>Collections</h2>
+            <div class="showing-copy">
+              Showing <span id="totalCount">0</span> collections
+              <span class="hidden-counts">
+                <span id="appCount">0</span>
+                <span id="webCount">0</span>
+                <span id="tagCount">0</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="filter-bar" aria-label="Filters">
+            <div class="tabs" id="platformTabs">
+              <button class="active" type="button" data-platform="All">All</button>
+              <button type="button" data-platform="App">App</button>
+              <button type="button" data-platform="Web">Web</button>
+            </div>
+
+            <div class="sort-control">
+              <select id="sortSelect" aria-label="Sort">
+                <option value="newest">Most recent</option>
+                <option value="oldest">Oldest</option>
+                <option value="product">Product</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chip-cloud" aria-label="Collections and tags">
+            <div class="collection-list" id="collectionList"></div>
+            <div class="tag-cloud" id="tagCloud"></div>
+          </div>
+
+          <div class="gallery" id="gallery" aria-label="Collection list"></div>
+          <p class="empty-state" id="emptyState">No matching collections.</p>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+      <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close">Close</button>
+        <div class="modal-preview" id="modalPreview"></div>
+        <div class="modal-info" id="modalInfo"></div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop upload-backdrop" id="uploadModal" aria-hidden="true">
+      <section class="upload-modal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+        <button class="modal-close" id="uploadModalClose" type="button" aria-label="Close">Close</button>
+        <form class="capture-card" id="uploadForm">
+          <div class="upload-modal-head">
+            <p class="eyebrow">New collection</p>
+            <h2 id="uploadTitle">Upload media</h2>
+          </div>
+
+          <div class="upload-pickers">
+            <input id="screenshotInput" name="screenshots" type="file" accept="image/*,video/*" multiple />
+            <button class="upload-choice" id="uploadSingleButton" type="button">
+              <span>Upload single</span>
+              <b id="singleModeCount" hidden>0</b>
+            </button>
+            <button class="upload-choice" id="uploadGroupButton" type="button">
+              <span>Upload group</span>
+              <b id="groupModeCount" hidden>0</b>
+            </button>
+          </div>
+
+          <div class="upload-preview-shell" id="uploadPreviewShell" hidden>
+            <div class="upload-preview" id="uploadPreview" aria-live="polite"></div>
+            <button class="ghost-button" id="clearSelectionButton" type="button">Clear selection</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="sourceProduct">Product</label>
+              <input id="sourceProduct" name="sourceProduct" type="text" placeholder="Taobao" />
+            </div>
+
+            <div class="field">
+              <span class="field-label">Surface</span>
+              <div class="segmented" role="radiogroup" aria-label="Surface">
+                <label>
+                  <input type="radio" name="platform" value="App" checked />
+                  <span>App</span>
+                </label>
+                <label>
+                  <input type="radio" name="platform" value="Web" />
+                  <span>Web</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field note-field">
+              <label for="note">Note</label>
+              <textarea id="note" name="note" rows="3" placeholder="Onboarding flow, clear hierarchy, strong first action"></textarea>
+            </div>
+
+          </div>
+
+          <section class="tag-builder" aria-label="Upload tags">
+            <div class="tag-builder-head">
+              <span class="field-label">Tags</span>
+              <span id="autoTagHint">Auto suggestions appear here</span>
+            </div>
+            <div class="upload-taxonomy" id="uploadTaxonomy"></div>
+            <div class="custom-tag-row">
+              <input id="customTagInput" type="text" placeholder="Add custom tag" />
+              <button class="ghost-button" id="addCustomTagButton" type="button">Add tag</button>
+            </div>
+          </section>
+
+          <button class="primary-button" id="uploadSubmitButton" type="submit">Upload</button>
+        </form>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
